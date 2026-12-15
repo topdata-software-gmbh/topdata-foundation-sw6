@@ -74,10 +74,15 @@ Component.register('topdata-plugin-intro', {
         },
 
         /**
-         * Hides the banner for the current view.
+         * Hides the banner (and its now empty card wrapper) for the current view.
          */
         dismiss(): void {
             this.visible = false;
+
+            const cardWrapper = this.$el?.closest('.sw-card') || this.$el?.closest('.mt-card');
+            if (cardWrapper) {
+                cardWrapper.style.display = 'none';
+            }
         },
     },
 
@@ -88,6 +93,15 @@ Component.register('topdata-plugin-intro', {
             cardWrapper.style.border = 'none';
             cardWrapper.style.background = 'transparent';
             cardWrapper.style.padding = '0';
+
+            // The banner brings its own title, so hide the card header (e.g. "Topdata")
+            // that the plugin's config.xml may declare for the surrounding card.
+            const cardHeader =
+                cardWrapper.querySelector('.sw-card__header') ||
+                cardWrapper.querySelector('.mt-card__header');
+            if (cardHeader) {
+                cardHeader.style.display = 'none';
+            }
 
             const cardContent =
                 cardWrapper.querySelector('.sw-card__content') ||

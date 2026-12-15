@@ -8,7 +8,7 @@ The banner renders a card with:
 - A header bar ("Topdata Plugins & Services") with a close button
 - A body with a short description, two buttons (Documentation / Visit website), and the official Topdata horizontal logo
 
-The close button hides the banner for the current view. Card chrome (shadow, border, background) is stripped by the component so the banner blends cleanly into the settings page.
+The close button hides the banner (and its now empty card wrapper) for the current view. Card chrome (shadow, border, background) is stripped by the component, and the surrounding card's header is hidden so no duplicate card title (e.g. "Topdata") appears above the banner — the `<card>` in `config.xml` therefore needs no `<title>`.
 
 ## Link resolution
 
@@ -37,8 +37,6 @@ Reference the component inside a `<card>` element. The component is provided by 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
-        <title>Topdata</title>
-        <title lang="de-DE">Topdata</title>
         <component name="topdata-plugin-intro">
             <name>configIntro</name>
         </component>
@@ -56,8 +54,6 @@ Pass a `pluginName` to auto-generate the plugin's manual URL on the docs site
 
 ```xml
 <card>
-    <title>Topdata</title>
-    <title lang="de-DE">Topdata</title>
     <component name="topdata-plugin-intro">
         <name>configIntro</name>
         <pluginName>MyPluginName</pluginName>
@@ -76,8 +72,6 @@ Pass a `docUrl` to override the documentation link entirely. This takes preceden
 
 ```xml
 <card>
-    <title>Topdata</title>
-    <title lang="de-DE">Topdata</title>
     <component name="topdata-plugin-intro">
         <name>configIntro</name>
         <docUrl>https://docs-v2.topinfra.de/manuals/topdatacompareproducts/</docUrl>
@@ -149,8 +143,6 @@ The `topdata-error-collector-sw6` plugin uses the banner as the sole content of 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
-        <title>Topdata</title>
-        <title lang="de-DE">Topdata</title>
         <component name="topdata-plugin-intro">
             <name>configIntro</name>
         </component>
@@ -167,8 +159,6 @@ The foundation plugin itself uses the banner above its own config fields:
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
-        <title>Topdata</title>
-        <title lang="de-DE">Topdata</title>
         <component name="topdata-plugin-intro">
             <name>configIntro</name>
         </component>
