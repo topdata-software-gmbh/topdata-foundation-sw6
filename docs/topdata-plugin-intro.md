@@ -5,10 +5,10 @@ A Shopware 6 admin component that renders a branded Topdata banner card in a plu
 ## Preview
 
 The banner renders a card with:
-- A green header bar ("Topdata Plugins & Services")
-- A body with a short description, two buttons (Documentation / Visit website), and the Topdata logo
+- A header bar ("Topdata Plugins & Services") with a close button
+- A body with a short description, two buttons (Documentation / Visit website), and the official Topdata horizontal logo
 
-Card chrome (shadow, border, background) is stripped by the component so it blends cleanly into the settings page.
+The close button hides the banner for the current view. Card chrome (shadow, border, background) is stripped by the component so the banner blends cleanly into the settings page.
 
 ## Link resolution
 
@@ -117,15 +117,26 @@ When both are provided, `docUrl` wins — `pluginName` is ignored for the link.
 
 The component detects the admin user's locale from `Shopware.State.get('session').currentLocale`:
 
-- **German** (`de-*`): Shows German text and "Dokumentation" / "Webseite besuchen" button labels.
-- **Everything else**: Shows English text and "Documentation" / "Visit website" button labels.
+- **German** (`de-*`): Shows German text, "Dokumentation" / "Webseite besuchen" button labels, and "Hinweis schließen" / "Schließen" for the close button.
+- **Everything else**: Shows English text, "Documentation" / "Visit website" button labels, and "Close banner" / "Close" for the close button.
 
 ## Visual styling
 
-- Header bar: Topdata green (`#6c9f5b`)
-- Primary button (Documentation): Topdata dark (`#0c213b`) with white text
-- Ghost button (Website): outlined in Topdata dark
+The banner uses the Topdata design system (`@topdata-software-gmbh/design-tokens` + `@topdata-software-gmbh/ui-kit-web-vue3`):
+
+- Layout and colors are token-only (`--td-*`): no hard-coded hex values in `style.scss`
+- Buttons and the close icon are kit components (`TdButton`, `TdIcon`)
+- The logo is the official horizontal Topdata logo shipped by the kit (`topdata-logo-horizontal.svg`, identical to `topdata-assets/src/logo/topdata-logo-horizontal.svg`)
+- `useTheme()` applies the shared theme to `<html>` (`data-theme`) so the banner follows the admin user's light/dark preference
 - The component strips its parent card's shadow, border, and background in `mounted()` so it renders as a flat banner
+
+The design-system packages are not published to npm; they are vendored as tarballs in
+`src/Resources/app/administration/vendor-design-system/` and referenced from
+`src/Resources/app/administration/package.json` (the same pattern used by other Topdata
+consumers). Shopware's administration build runs `npm install --omit=dev` for the plugin
+administration folder automatically. To update the design system, replace the tarballs,
+update the filenames/versions in `package.json`, and run `npm install` in
+`src/Resources/app/administration/`; do not copy or edit the kit CSS.
 
 ## Real-world examples
 

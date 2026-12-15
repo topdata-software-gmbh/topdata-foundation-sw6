@@ -1,0 +1,11 @@
+{
+  "name": "topdata-foundation-sw6-admin",
+  "private": true,
+  "dependencies": {
+    "@topdata-software-gmbh/design-tokens": "file:vendor-design-system/topdata-software-gmbh-design-tokens-0.5.1.tgz",
+    "@topdata-software-gmbh/ui-kit-web-vue3": "file:vendor-design-system/topdata-software-gmbh-ui-kit-web-vue3-0.23.0.tgz"
+  },
+  "overrides": {
+    "@topdata-software-gmbh/design-tokens": "file:vendor-design-system/topdata-software-gmbh-design-tokens-0.5.1.tgz"
+  }
+}

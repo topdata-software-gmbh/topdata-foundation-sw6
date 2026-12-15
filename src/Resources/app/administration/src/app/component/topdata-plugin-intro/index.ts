@@ -1,3 +1,5 @@
+import { TdButton, TdIcon } from '@topdata-software-gmbh/ui-kit-web-vue3/core';
+import logoUrl from '@topdata-software-gmbh/ui-kit-web-vue3/topdata-logo-horizontal.svg?url';
 import template from './template.twig';
 import './style.scss';
 
@@ -12,9 +14,15 @@ const { Component } = Shopware;
  * site when the domain moves.
  */
 const DOC_BASE_URL = 'https://docs-v2.topinfra.de';
+const WEBSITE_URL = 'https://www.topdata.de/';
 
 Component.register('topdata-plugin-intro', {
     template,
+
+    components: {
+        TdButton,
+        TdIcon,
+    },
 
     props: {
         pluginName: {
@@ -27,6 +35,14 @@ Component.register('topdata-plugin-intro', {
             required: false,
             default: '',
         },
+    },
+
+    data() {
+        return {
+            visible: true,
+            logoUrl,
+            websiteUrl: WEBSITE_URL,
+        };
     },
 
     computed: {
@@ -46,6 +62,22 @@ Component.register('topdata-plugin-intro', {
                 return `${DOC_BASE_URL}/manuals/${this.pluginName.toLowerCase()}/`;
             }
             return `${DOC_BASE_URL}/`;
+        },
+    },
+
+    methods: {
+        /**
+         * Opens an external URL in a new browser tab.
+         */
+        openLink(url: string): void {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        },
+
+        /**
+         * Hides the banner for the current view.
+         */
+        dismiss(): void {
+            this.visible = false;
         },
     },
 

@@ -1,7 +1,18 @@
-<div class="topdata-intro">
+<div v-if="visible" class="topdata-intro">
     <div class="topdata-intro__header">
-        <span v-if="isGerman">Topdata Plugins & Services</span>
-        <span v-else>Topdata Plugins & Services</span>
+        <span class="topdata-intro__title">Topdata Plugins &amp; Services</span>
+        <td-button
+            variant="ghost"
+            size="sm"
+            class="topdata-intro__close"
+            :aria-label="isGerman ? 'Hinweis schließen' : 'Close banner'"
+            :title="isGerman ? 'Schließen' : 'Close'"
+            @click="dismiss"
+        >
+            <template #icon-left>
+                <td-icon name="x" />
+            </template>
+        </td-button>
     </div>
 
     <div class="topdata-intro__body">
@@ -15,23 +26,19 @@
                 Feel free to contact us with any questions or suggestions.
             </p>
 
-            <div class="topdata-intro__buttons">
-                <sw-button variant="contrast" :link="resolvedDocUrl">
+            <div class="topdata-intro__actions">
+                <td-button variant="primary" size="md" @click="openLink(resolvedDocUrl)">
                     {{ isGerman ? 'Dokumentation' : 'Documentation' }}
-                </sw-button>
-                <sw-button variant="ghost" link="https://topdata.de">
+                </td-button>
+                <td-button variant="secondary" size="md" @click="openLink(websiteUrl)">
                     {{ isGerman ? 'Webseite besuchen' : 'Visit website' }}
-                </sw-button>
+                </td-button>
             </div>
         </div>
 
         <div class="topdata-intro__logo">
-            <a href="https://topdata.de" target="_blank" title="Topdata Software GmbH">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" role="img" aria-label="Topdata">
-                    <rect x="4" y="4" width="52" height="52" rx="8" fill="#0c213b"/>
-                    <text x="30" y="40" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">T</text>
-                    <text x="68" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0c213b" letter-spacing="1">topdata</text>
-                </svg>
+            <a :href="websiteUrl" target="_blank" rel="noopener noreferrer" title="Topdata Software GmbH">
+                <img :src="logoUrl" alt="Topdata – Smart Ways of E-Commerce" />
             </a>
         </div>
     </div>
